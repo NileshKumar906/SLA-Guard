@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 
@@ -76,7 +75,6 @@ def split(X, y, dates):
             "chronological"
         )
 
-    # Fallback if dates are unavailable.
     a, b = train_test_split(
         np.arange(len(y)),
         test_size=0.30,
@@ -151,12 +149,10 @@ def run(X, y, dates=None):
             y.iloc[train_indices]
         )
 
-        # Validation predictions
         validation_probabilities = pipeline.predict_proba(
             X.iloc[validation_indices]
         )[:, 1]
 
-        # Threshold chosen ONLY on validation
         threshold = threshold_f1(
             y.iloc[validation_indices],
             validation_probabilities
@@ -168,7 +164,6 @@ def run(X, y, dates=None):
             threshold
         )
 
-        # Test predictions
         test_probabilities = pipeline.predict_proba(
             X.iloc[test_indices]
         )[:, 1]
@@ -201,7 +196,6 @@ def run(X, y, dates=None):
         print("Threshold:",
               threshold)
 
-    # Select model based on validation PR-AUC.
     valid_models = [
         name for name in results
         if results[name]["validation"]["pr_auc"] is not None
@@ -223,8 +217,6 @@ def run(X, y, dates=None):
         best_model_name
     ]["validation"]["threshold"]
 
-    # Simple baseline:
-    # constant probability equal to training breach rate.
     train_breach_rate = float(
         y.iloc[train_indices].mean()
     )
