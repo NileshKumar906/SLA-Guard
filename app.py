@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -19,7 +18,6 @@ st.set_page_config(
 )
 
 
-# ---------- Styling ----------
 st.markdown("""
 <style>
 .block-container {
@@ -34,7 +32,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ---------- Helpers ----------
 def load_metrics():
 
     path = REPORTS / "metrics.json"
@@ -64,7 +61,6 @@ def format_metric(value):
     return f"{value:.3f}"
 
 
-# ---------- Sidebar ----------
 st.sidebar.title("🛡️ SLA-Guard")
 
 page = st.sidebar.radio(
@@ -83,12 +79,10 @@ st.sidebar.caption(
 )
 
 
-# ---------- Data ----------
 metrics = load_metrics()
 ablation = load_ablation()
 
 
-# ---------- Overview ----------
 if page == "Overview":
 
     st.title("🛡️ SLA-Guard")
@@ -206,7 +200,6 @@ if page == "Overview":
     )
 
 
-# ---------- Prediction ----------
 elif page == "Risk Prediction":
 
     st.title("🔍 Incident Risk Prediction")
@@ -387,7 +380,6 @@ elif page == "Risk Prediction":
             )
 
 
-# ---------- Model Insights ----------
 elif page == "Model Insights":
 
     st.title("📊 Model Insights")
@@ -452,7 +444,6 @@ elif page == "Model Insights":
         )
 
 
-# ---------- Evaluation ----------
 elif page == "Model Evaluation":
 
     st.title("📈 Model Evaluation")
