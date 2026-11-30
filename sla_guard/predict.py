@@ -42,7 +42,6 @@ def predict_incident(input_data):
         list(input_data.keys())
     )
 
-    # Ensure all expected features exist
     input_df = pd.DataFrame([input_data])
 
     for column in feature_columns:
@@ -75,7 +74,6 @@ def get_feature_importance():
 
     model = artifact["model"]
 
-    # Find final estimator in pipeline, if present
     estimator = model
 
     if hasattr(model, "named_steps"):
@@ -112,7 +110,6 @@ def get_feature_importance():
                 ascending=False
             )
 
-    # Logistic Regression
     if hasattr(estimator, "coef_"):
 
         coefficients = estimator.coef_[0]
